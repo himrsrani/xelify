@@ -1,8 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Tools from "@/components/Tools";
-import Features from "@/components/Features";
-import CTA from "@/components/CTA";
+import Stats from "@/components/Stats";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -16,10 +15,7 @@ const Index = () => {
         <section id="tools" className="scroll-mt-20">
           <Tools />
         </section>
-        <section id="features" className="scroll-mt-20">
-          <Features />
-        </section>
-        <CTA />
+        <Stats />
       </main>
       <Footer />
     </div>
