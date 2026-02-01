@@ -10,11 +10,13 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <Hero />
-        <section id="features">
+        <section id="hero">
+          <Hero />
+        </section>
+        <section id="features" className="scroll-mt-20">
           <Features />
         </section>
-        <section id="labs">
+        <section id="labs" className="scroll-mt-20">
           <Labs />
         </section>
         <CTA />
