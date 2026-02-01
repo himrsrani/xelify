@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { FlaskConical, Menu, CreditCard, MapPin, Mail, Home } from "lucide-react";
+import { FlaskConical, Menu, CreditCard, MapPin, Mail, Home, Key } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -12,6 +12,7 @@ const Header = () => {
     { href: "/cc-generator", label: "CC Gen", icon: CreditCard },
     { href: "/address-generator", label: "Address", icon: MapPin },
     { href: "/temp-mail", label: "Temp Mail", icon: Mail },
+    { href: "/password-generator", label: "Password", icon: Key },
   ];
 
   return (

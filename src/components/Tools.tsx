@@ -1,4 +1,4 @@
-import { CreditCard, MapPin, Mail } from "lucide-react";
+import { CreditCard, MapPin, Mail, Key } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const tools = [
@@ -22,6 +22,13 @@ const tools = [
     description: "Create temporary email addresses to receive emails instantly.",
     href: "/temp-mail",
     gradient: "from-pink-500 to-purple-500"
+  },
+  {
+    icon: Key,
+    title: "Password Generator",
+    description: "Generate secure random passwords with customizable length and options.",
+    href: "/password-generator",
+    gradient: "from-green-500 to-emerald-500"
   }
 ];
 
@@ -40,7 +47,7 @@ const Tools = () => {
         </div>
 
         {/* Tool Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {tools.map((tool) => (
             <Link 
               key={tool.title}
