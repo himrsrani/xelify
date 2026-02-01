@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Tools from "@/components/Tools";
 import Features from "@/components/Features";
-import Labs from "@/components/Labs";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
@@ -13,11 +13,11 @@ const Index = () => {
         <section id="hero">
           <Hero />
         </section>
+        <section id="tools" className="scroll-mt-20">
+          <Tools />
+        </section>
         <section id="features" className="scroll-mt-20">
           <Features />
-        </section>
-        <section id="labs" className="scroll-mt-20">
-          <Labs />
         </section>
         <CTA />
       </main>
