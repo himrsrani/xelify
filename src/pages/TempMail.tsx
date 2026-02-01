@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Mail, Copy, RefreshCw, Check, Inbox } from "lucide-react";
+import { Mail, Copy, RefreshCw, Check, Inbox, Download } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
+import { exportToJSON, exportToCSV } from "@/lib/export";
 
 const domains = ["tempmail.dev", "fakeinbox.com", "testmail.org", "dummymail.net"];
 
@@ -97,9 +98,23 @@ const TempMail = () => {
 
           {/* Inbox */}
           <Card className="card-gradient border-glow">
-            <CardHeader className="flex flex-row items-center gap-3">
-              <Inbox className="w-5 h-5 text-primary" />
-              <CardTitle>Inbox ({emails.length})</CardTitle>
+            <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-3">
+                <Inbox className="w-5 h-5 text-primary" />
+                <CardTitle>Inbox ({emails.length})</CardTitle>
+              </div>
+              {emails.length > 0 && (
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" onClick={() => exportToJSON(emails, "emails")}>
+                    <Download className="w-4 h-4 mr-2" />
+                    JSON
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => exportToCSV(emails, "emails")}>
+                    <Download className="w-4 h-4 mr-2" />
+                    CSV
+                  </Button>
+                </div>
+              )}
             </CardHeader>
             <CardContent>
               {emails.length === 0 ? (
