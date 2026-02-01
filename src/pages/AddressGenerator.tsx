@@ -3,10 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { MapPin, Copy, RefreshCw, Check } from "lucide-react";
+import { MapPin, Copy, RefreshCw, Check, Download } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
+import { exportToJSON, exportToCSV } from "@/lib/export";
 
 interface Address {
   name: string;
@@ -128,26 +129,38 @@ const AddressGenerator = () => {
 
           {/* Results */}
           {addresses.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {addresses.map((address, index) => (
-                <Card key={index} className="card-gradient border-glow">
-                  <CardContent className="pt-6">
-                    <div className="flex justify-between items-start mb-4">
-                      <div className="space-y-1 text-sm">
-                        <p className="font-semibold text-foreground">{address.name}</p>
-                        <p className="text-muted-foreground">{address.street}</p>
-                        <p className="text-muted-foreground">{address.city}, {address.state} {address.zip}</p>
-                        <p className="text-muted-foreground">{address.country}</p>
-                        <p className="text-muted-foreground">{address.phone}</p>
+            <>
+              <div className="flex gap-2 mb-4 justify-end">
+                <Button variant="outline" size="sm" onClick={() => exportToJSON(addresses, "addresses")}>
+                  <Download className="w-4 h-4 mr-2" />
+                  Export JSON
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => exportToCSV(addresses, "addresses")}>
+                  <Download className="w-4 h-4 mr-2" />
+                  Export CSV
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {addresses.map((address, index) => (
+                  <Card key={index} className="card-gradient border-glow">
+                    <CardContent className="pt-6">
+                      <div className="flex justify-between items-start mb-4">
+                        <div className="space-y-1 text-sm">
+                          <p className="font-semibold text-foreground">{address.name}</p>
+                          <p className="text-muted-foreground">{address.street}</p>
+                          <p className="text-muted-foreground">{address.city}, {address.state} {address.zip}</p>
+                          <p className="text-muted-foreground">{address.country}</p>
+                          <p className="text-muted-foreground">{address.phone}</p>
+                        </div>
+                        <Button variant="ghost" size="icon" onClick={() => handleCopy(index, address)}>
+                          {copied === index ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
+                        </Button>
                       </div>
-                      <Button variant="ghost" size="icon" onClick={() => handleCopy(index, address)}>
-                        {copied === index ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </main>

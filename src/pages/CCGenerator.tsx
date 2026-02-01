@@ -3,10 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CreditCard, Copy, RefreshCw, Check } from "lucide-react";
+import { CreditCard, Copy, RefreshCw, Check, Download } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
+import { exportToJSON, exportToCSV } from "@/lib/export";
 
 const CCGenerator = () => {
   const { toast } = useToast();
@@ -122,12 +123,34 @@ const CCGenerator = () => {
           {/* Results */}
           {cards.length > 0 && (
             <Card className="card-gradient border-glow">
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-2">
                 <CardTitle>Generated Cards ({cards.length})</CardTitle>
-                <Button variant="outline" size="sm" onClick={handleCopy}>
-                  {copied ? <Check className="w-4 h-4 mr-2" /> : <Copy className="w-4 h-4 mr-2" />}
-                  {copied ? "Copied!" : "Copy All"}
-                </Button>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" onClick={handleCopy}>
+                    {copied ? <Check className="w-4 h-4 mr-2" /> : <Copy className="w-4 h-4 mr-2" />}
+                    {copied ? "Copied!" : "Copy All"}
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => {
+                    const data = cards.map(card => {
+                      const [number, month, year, cvv] = card.split("|");
+                      return { number, expiry: `${month}/${year}`, cvv };
+                    });
+                    exportToJSON(data, "cards");
+                  }}>
+                    <Download className="w-4 h-4 mr-2" />
+                    JSON
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => {
+                    const data = cards.map(card => {
+                      const [number, month, year, cvv] = card.split("|");
+                      return { number, expiry: `${month}/${year}`, cvv };
+                    });
+                    exportToCSV(data, "cards");
+                  }}>
+                    <Download className="w-4 h-4 mr-2" />
+                    CSV
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="bg-background/50 rounded-lg p-4 max-h-80 overflow-y-auto">
