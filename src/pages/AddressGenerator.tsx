@@ -21,10 +21,13 @@ interface Address {
 const firstNames = ["James", "Mary", "John", "Patricia", "Robert", "Jennifer", "Michael", "Linda", "William", "Elizabeth"];
 const lastNames = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez"];
 const streets = ["Main St", "Oak Ave", "Maple Dr", "Cedar Ln", "Pine Rd", "Elm St", "Washington Blvd", "Park Ave"];
-const cities: Record<string, { cities: string[], states: string[], zipFormat: string }> = {
-  US: { cities: ["New York", "Los Angeles", "Chicago", "Houston", "Phoenix"], states: ["NY", "CA", "IL", "TX", "AZ"], zipFormat: "#####" },
-  UK: { cities: ["London", "Manchester", "Birmingham", "Leeds", "Glasgow"], states: ["England", "England", "England", "England", "Scotland"], zipFormat: "AA## #AA" },
-  CA: { cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"], states: ["ON", "BC", "QC", "AB", "ON"], zipFormat: "A#A #A#" },
+const countryData: Record<string, { cities: string[], states: string[], zipFormat: string, phoneFormat: string }> = {
+  US: { cities: ["New York", "Los Angeles", "Chicago", "Houston", "Phoenix"], states: ["NY", "CA", "IL", "TX", "AZ"], zipFormat: "#####", phoneFormat: "+1 (###) ###-####" },
+  UK: { cities: ["London", "Manchester", "Birmingham", "Leeds", "Glasgow"], states: ["England", "England", "England", "England", "Scotland"], zipFormat: "AA## #AA", phoneFormat: "+44 #### ######" },
+  CA: { cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"], states: ["ON", "BC", "QC", "AB", "ON"], zipFormat: "A#A #A#", phoneFormat: "+1 (###) ###-####" },
+  DE: { cities: ["Berlin", "Munich", "Hamburg", "Frankfurt", "Cologne"], states: ["Berlin", "Bavaria", "Hamburg", "Hesse", "NRW"], zipFormat: "#####", phoneFormat: "+49 ### #######" },
+  FR: { cities: ["Paris", "Marseille", "Lyon", "Toulouse", "Nice"], states: ["Île-de-France", "PACA", "Auvergne-RA", "Occitanie", "PACA"], zipFormat: "#####", phoneFormat: "+33 # ## ## ## ##" },
+  AU: { cities: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"], states: ["NSW", "VIC", "QLD", "WA", "SA"], zipFormat: "####", phoneFormat: "+61 # #### ####" },
 };
 
 const AddressGenerator = () => {
@@ -41,18 +44,25 @@ const AddressGenerator = () => {
     }).join("");
   };
 
+  const generatePhone = (format: string): string => {
+    return format.split("").map(char => {
+      if (char === "#") return Math.floor(Math.random() * 10).toString();
+      return char;
+    }).join("");
+  };
+
   const generateAddress = (): Address => {
-    const countryData = cities[country];
-    const cityIndex = Math.floor(Math.random() * countryData.cities.length);
+    const data = countryData[country];
+    const cityIndex = Math.floor(Math.random() * data.cities.length);
     
     return {
       name: `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`,
       street: `${Math.floor(Math.random() * 9000) + 100} ${streets[Math.floor(Math.random() * streets.length)]}`,
-      city: countryData.cities[cityIndex],
-      state: countryData.states[cityIndex],
-      zip: generateZip(countryData.zipFormat),
+      city: data.cities[cityIndex],
+      state: data.states[cityIndex],
+      zip: generateZip(data.zipFormat),
       country: country,
-      phone: `+1 (${Math.floor(Math.random() * 900) + 100}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`
+      phone: generatePhone(data.phoneFormat)
     };
   };
 
@@ -103,6 +113,9 @@ const AddressGenerator = () => {
                     <SelectItem value="US">🇺🇸 United States</SelectItem>
                     <SelectItem value="UK">🇬🇧 United Kingdom</SelectItem>
                     <SelectItem value="CA">🇨🇦 Canada</SelectItem>
+                    <SelectItem value="DE">🇩🇪 Germany</SelectItem>
+                    <SelectItem value="FR">🇫🇷 France</SelectItem>
+                    <SelectItem value="AU">🇦🇺 Australia</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
