@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { MapPin, Copy, RefreshCw, Check, Download } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { MapPin, Copy, RefreshCw, Check, Download, ChevronsUpDown } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
 import { exportToJSON, exportToCSV } from "@/lib/export";
+import { cn } from "@/lib/utils";
 
 interface Address {
   name: string;
@@ -116,6 +118,7 @@ const AddressGenerator = () => {
   const [country, setCountry] = useState("US");
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [copied, setCopied] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
 
   const generateZip = (format: string): string => {
     return format.split("").map(char => {
@@ -160,6 +163,8 @@ const AddressGenerator = () => {
     setTimeout(() => setCopied(null), 2000);
   };
 
+  const selectedCountry = countryData[country];
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -186,18 +191,51 @@ const AddressGenerator = () => {
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label>Country ({Object.keys(countryData).length} available)</Label>
-                <Select value={country} onValueChange={setCountry}>
-                  <SelectTrigger className="bg-background/50">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="max-h-80">
-                    {Object.entries(countryData).map(([code, data]) => (
-                      <SelectItem key={code} value={code}>
-                        {data.flag} {data.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Popover open={open} onOpenChange={setOpen}>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      aria-expanded={open}
+                      className="w-full justify-between bg-background/50"
+                    >
+                      {selectedCountry ? (
+                        <span>{selectedCountry.flag} {selectedCountry.name}</span>
+                      ) : (
+                        "Select country..."
+                      )}
+                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-full p-0 bg-popover" align="start">
+                    <Command>
+                      <CommandInput placeholder="Search country..." />
+                      <CommandList className="max-h-60">
+                        <CommandEmpty>No country found.</CommandEmpty>
+                        <CommandGroup>
+                          {Object.entries(countryData).map(([code, data]) => (
+                            <CommandItem
+                              key={code}
+                              value={`${data.name} ${code}`}
+                              onSelect={() => {
+                                setCountry(code);
+                                setOpen(false);
+                              }}
+                            >
+                              <Check
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  country === code ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                              {data.flag} {data.name}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
               </div>
               <Button onClick={handleGenerate} className="w-full" size="lg">
                 <RefreshCw className="w-4 h-4 mr-2" />
