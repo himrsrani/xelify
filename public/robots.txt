@@ -1,14 +1,38 @@
+# ═══════════════════════════════════════════
+# Robots.txt for ZainLabs
+# Last Updated: 2026-02-02
+# ═══════════════════════════════════════════
+
+# Default Rules - All Search Engines
+User-agent: *
+Allow: /
+
+# Allow CSS & JS for rendering
+Allow: /*.css$
+Allow: /*.js$
+
+# Google Specific
 User-agent: Googlebot
 Allow: /
 
+# Bing Specific
 User-agent: Bingbot
 Allow: /
 
+# Twitter Bot
 User-agent: Twitterbot
 Allow: /
 
+# Facebook Bot
 User-agent: facebookexternalhit
 Allow: /
 
-User-agent: *
-Allow: /
+# Block AI Training Bots (Optional)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Sitemaps
+Sitemap: https://zainlabs.lovable.app/sitemap.xml
