@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════
-# Robots.txt for ZainLabs
+# Robots.txt for Xelify
 # Last Updated: 2026-02-02
 # ═══════════════════════════════════════════
 
@@ -35,4 +35,4 @@ User-agent: CCBot
 Disallow: /
 
 # Sitemaps
-Sitemap: https://zainlabs.lovable.app/sitemap.xml
+Sitemap: https://xelify.lovable.app/sitemap.xml

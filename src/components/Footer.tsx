@@ -10,12 +10,12 @@ const Footer = () => {
             <div className="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center">
               <FlaskConical className="w-4 h-4 text-primary" />
             </div>
-            <span className="font-semibold text-sm">DigitechZain Labs</span>
+            <span className="font-semibold text-sm">Xelify</span>
           </div>
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} DigitechZain Labs. All rights reserved.
+            © {new Date().getFullYear()} Xelify. All rights reserved.
           </p>
 
           {/* Social Links */}
