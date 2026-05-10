@@ -310,7 +310,7 @@ const AddressGenerator = () => {
                       <CommandList className="max-h-60">
                         <CommandEmpty>No country found.</CommandEmpty>
                         <CommandGroup>
-                          {Object.entries(countryData).map(([code, data]) => (
+                          {Object.entries(countryData).sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([code, data]) => (
                             <CommandItem
                               key={code}
                               value={`${data.name} ${code}`}
