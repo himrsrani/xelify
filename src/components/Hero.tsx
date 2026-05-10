@@ -20,9 +20,7 @@ const Hero = () => {
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
             Welcome to{" "}
-            <span className="text-gradient">DigitechZain</span>
-            <br />
-            <span className="text-foreground">Labs</span>
+            <span className="text-gradient">Xelify</span>
           </h1>
 
           {/* Subheadline */}

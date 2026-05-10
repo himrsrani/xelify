@@ -25,7 +25,7 @@ const Header = () => {
             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
               <FlaskConical className="w-5 h-5 text-primary" />
             </div>
-            <span className="font-bold text-lg">DigitechZain Labs</span>
+            <span className="font-bold text-lg">Xelify</span>
           </Link>
 
           {/* Desktop Nav */}
