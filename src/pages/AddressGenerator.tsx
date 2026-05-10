@@ -78,7 +78,8 @@ const countryData: Record<string, CountryInfo> = {
   VN: { name: "Vietnam", flag: "🇻🇳", cities: ["Ho Chi Minh City", "Hanoi", "Da Nang", "Hai Phong", "Can Tho"], states: ["Ho Chi Minh", "Hanoi", "Da Nang", "Hai Phong", "Can Tho"], zipFormat: "######", phoneFormat: "+84 ### ### ###" },
   PH: { name: "Philippines", flag: "🇵🇭", cities: ["Manila", "Quezon City", "Davao", "Cebu", "Zamboanga"], states: ["Metro Manila", "Metro Manila", "Davao del Sur", "Cebu", "Zamboanga del Sur"], zipFormat: "####", phoneFormat: "+63 ### ### ####" },
   TW: { name: "Taiwan", flag: "🇹🇼", cities: ["Taipei", "Kaohsiung", "Taichung", "Tainan", "Hsinchu"], states: ["Taipei", "Kaohsiung", "Taichung", "Tainan", "Hsinchu"], zipFormat: "###", phoneFormat: "+886 #-####-####" },
-  HK: { name: "Hong Kong", flag: "🇭🇰", cities: ["Central", "Kowloon", "Tsuen Wan", "Sha Tin", "Tuen Mun"], states: ["Hong Kong Island", "Kowloon", "New Territories", "New Territories", "New Territories"], zipFormat: "", phoneFormat: "+852 #### ####" },
+  HK: { name: "Hong Kong SAR China", flag: "🇭🇰", cities: ["Central", "Kowloon", "Tsuen Wan", "Sha Tin", "Tuen Mun"], states: ["Hong Kong Island", "Kowloon", "New Territories", "New Territories", "New Territories"], zipFormat: "", phoneFormat: "+852 #### ####" },
+  MO: { name: "Macao SAR China", flag: "🇲🇴", cities: ["Macao", "Taipa", "Coloane", "Cotai", "São Lourenço"], states: ["Macao Peninsula", "Taipa", "Coloane", "Cotai", "Macao Peninsula"], zipFormat: "", phoneFormat: "+853 #### ####" },
   
   // Middle East
   AE: { name: "UAE", flag: "🇦🇪", cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"], states: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"], zipFormat: "", phoneFormat: "+971 ## ### ####" },
