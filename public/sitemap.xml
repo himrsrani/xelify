@@ -6,7 +6,7 @@
   
   <!-- Homepage -->
   <url>
-    <loc>https://xelify.lovable.app/</loc>
+    <loc>https://zainlabs.lovable.app/</loc>
     <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,7 +14,7 @@
   
   <!-- Password Generator -->
   <url>
-    <loc>https://xelify.lovable.app/password-generator</loc>
+    <loc>https://zainlabs.lovable.app/password-generator</loc>
     <lastmod>2026-02-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -22,7 +22,7 @@
   
   <!-- Credit Card Generator -->
   <url>
-    <loc>https://xelify.lovable.app/cc-generator</loc>
+    <loc>https://zainlabs.lovable.app/cc-generator</loc>
     <lastmod>2026-02-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -30,7 +30,7 @@
   
   <!-- Address Generator -->
   <url>
-    <loc>https://xelify.lovable.app/address-generator</loc>
+    <loc>https://zainlabs.lovable.app/address-generator</loc>
     <lastmod>2026-02-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -38,7 +38,7 @@
   
   <!-- Temp Mail -->
   <url>
-    <loc>https://xelify.lovable.app/temp-mail</loc>
+    <loc>https://zainlabs.lovable.app/temp-mail</loc>
     <lastmod>2026-02-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

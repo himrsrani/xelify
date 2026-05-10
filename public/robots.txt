@@ -35,4 +35,4 @@ User-agent: CCBot
 Disallow: /
 
 # Sitemaps
-Sitemap: https://xelify.lovable.app/sitemap.xml
+Sitemap: https://zainlabs.lovable.app/sitemap.xml
